@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login | Silent Student AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-indigo-600 to-purple-700 flex items-center justify-center">
+
+<div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+
+  <!-- HEADER -->
+  <div class="bg-indigo-600 text-white text-center p-6">
+    <h1 class="text-2xl font-bold">Admin Access</h1>
+    <p class="text-sm opacity-90">
+      AI-Based Silent Student Risk Detection System
+    </p>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginBox" class="p-8">
+    <h2 class="text-xl font-bold text-center mb-6">Admin Login</h2>
+
+    <input id="loginEmail" type="email" placeholder="Admin Email"
+      class="w-full border rounded-lg px-4 py-2 mb-4">
+
+    <input id="loginPassword" type="password" placeholder="Password"
+      class="w-full border rounded-lg px-4 py-2 mb-4">
+
+    <button
+      type="button"
+      onclick="loginAdmin()"
+      class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg font-semibold">
+      Login
+    </button>
+
+    <p class="text-center text-sm text-gray-500 mt-6">
+      New Admin?
+      <button type="button" onclick="showSignup()" class="text-indigo-600 font-semibold hover:underline">
+        Create account
+      </button>
+    </p>
+
+    <p id="loginMsg" class="text-center mt-4 text-sm"></p>
+  </div>
+
+  <!-- SIGNUP -->
+  <div id="signupBox" class="p-8 hidden">
+    <h2 class="text-xl font-bold text-center mb-6">Admin Signup</h2>
+
+    <input id="signupName" type="text" placeholder="Full Name"
+      class="w-full border rounded-lg px-4 py-2 mb-4">
+
+    <input id="signupEmail" type="email" placeholder="Official Email"
+      class="w-full border rounded-lg px-4 py-2 mb-4">
+
+    <input id="signupPassword" type="password" placeholder="Create Password"
+      class="w-full border rounded-lg px-4 py-2 mb-4">
+
+    <button
+      type="button"
+      onclick="signupAdmin()"
+      class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg font-semibold">
+      Sign Up
+    </button>
+
+    <p class="text-center text-sm text-gray-500 mt-6">
+      Already have an account?
+      <button type="button" onclick="showLogin()" class="text-indigo-600 font-semibold hover:underline">
+        Login here
+      </button>
+    </p>
+
+    <p id="signupMsg" class="text-center mt-4 text-sm"></p>
+  </div>
+
+</div>
+
+<script>
+const BASE_URL = "http://localhost:5000/api/admin";
+
+function showSignup() {
+  loginBox.classList.add("hidden");
+  signupBox.classList.remove("hidden");
+}
+
+function showLogin() {
+  signupBox.classList.add("hidden");
+  loginBox.classList.remove("hidden");
+}
+
+// SIGNUP
+async function signupAdmin() {
+  const name = signupName.value.trim();
+  const email = signupEmail.value.trim();
+  const password = signupPassword.value.trim();
+
+  if (!name || !email || !password) {
+    signupMsg.innerText = "All fields are required";
+    signupMsg.className = "text-red-600 text-center";
+    return;
+  }
+
+  try {
+    const res = await fetch(`${BASE_URL}/signup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password })
+    });
+
+    const data = await res.json();
+    signupMsg.innerText = data.message;
+    signupMsg.className = res.ok ? "text-green-600 text-center" : "text-red-600 text-center";
+
+    if (res.ok) {
+      setTimeout(showLogin, 1000);
+    }
+  } catch (err) {
+    signupMsg.innerText = "Server not responding";
+    signupMsg.className = "text-red-600 text-center";
+  }
+}
+
+// LOGIN
+async function loginAdmin() {
+  const email = loginEmail.value.trim();
+  const password = loginPassword.value.trim();
+
+  if (!email || !password) {
+    loginMsg.innerText = "Email and password required";
+    loginMsg.className = "text-red-600 text-center";
+    return;
+  }
+
+  try {
+    const res = await fetch(`${BASE_URL}/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+    loginMsg.innerText = data.message;
+    loginMsg.className = res.ok ? "text-green-600 text-center" : "text-red-600 text-center";
+
+    if (res.ok) {
+      alert("Login Successful");
+      // window.location.href = "dashboard.html";
+    }
+  } catch (err) {
+    loginMsg.innerText = "Server not responding";
+    loginMsg.className = "text-red-600 text-center";
+  }
+}
+</script>
+
+</body>
+</html>
+

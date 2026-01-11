@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Silent Student AI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{font-family:'Inter',sans-serif}
+.card{transition:.3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 25px -5px rgba(0,0,0,.1)}
+</style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-sm px-6 py-4 flex justify-between items-center sticky top-0 z-40">
+  <h1 class="text-xl font-bold text-indigo-700">
+    Silent Student <span class="text-red-600">AI</span>
+  </h1>
+  <button class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm">
+    Logout
+  </button>
+</nav>
+
+<div class="flex">
+
+<!-- SIDEBAR -->
+<aside class="w-64 bg-white shadow-sm p-6 hidden md:flex flex-col">
+  <div class="text-center border-b pb-6">
+    <label for="photoUpload" class="cursor-pointer">
+      <img id="profilePhoto"
+        src="https://placehold.co/120x120/e2e8f0/475569?text=Photo"
+        class="rounded-full w-28 h-28 mx-auto ring-4 ring-indigo-100 shadow">
+      <p class="text-xs text-indigo-600 mt-2">Update Photo</p>
+    </label>
+    <input id="photoUpload" type="file" accept="image/*" class="hidden">
+
+    <h2 class="text-lg font-bold mt-3">Rahul Sharma</h2>
+    <p class="text-sm text-gray-500">Class 10-A</p>
+  </div>
+
+  <nav class="mt-6 space-y-2 flex-1">
+    <a class="block bg-indigo-50 text-indigo-700 px-4 py-2 rounded-lg font-medium">Dashboard</a>
+    <a class="block px-4 py-2 rounded-lg hover:bg-gray-100">Check-In</a>
+    <a class="block px-4 py-2 rounded-lg hover:bg-gray-100">Messages</a>
+    <a class="block px-4 py-2 rounded-lg hover:bg-gray-100">Support</a>
+  </nav>
+
+  <p class="text-xs text-gray-400 text-center">
+    “You are not alone.”
+  </p>
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 p-6 space-y-6">
+
+<!-- STATUS -->
+<div class="bg-white card rounded-xl p-6">
+  <h2 class="text-lg font-bold mb-2">Your Well-Being Status</h2>
+  <p class="text-sm text-gray-600 mb-4">
+    Based on recent activity, the system suggests extra support.
+  </p>
+  <span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full text-sm font-semibold">
+    Support Recommended
+  </span>
+</div>
+
+<!-- METRICS -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <div class="bg-white card p-6 rounded-xl">
+    <h3 class="text-gray-500">Attendance</h3>
+    <p class="text-3xl font-bold text-red-500">42%</p>
+    <p class="text-sm text-gray-400">Below normal range</p>
+  </div>
+
+  <div class="bg-white card p-6 rounded-xl">
+    <h3 class="text-gray-500">Class Engagement</h3>
+    <p class="text-3xl font-bold text-yellow-500">Low</p>
+    <p class="text-sm text-gray-400">Less participation</p>
+  </div>
+
+  <div class="bg-white card p-6 rounded-xl">
+    <h3 class="text-gray-500">Emotional Signals</h3>
+    <p class="text-3xl font-bold text-red-500">Unstable</p>
+    <p class="text-sm text-gray-400">Support suggested</p>
+  </div>
+</div>
+
+<!-- AI INSIGHTS -->
+<div class="bg-white card p-6 rounded-xl">
+  <h2 class="text-lg font-bold mb-4">AI Insights</h2>
+  <ul class="space-y-3 text-sm">
+    <li class="bg-red-50 border-l-4 border-red-500 p-3">
+      We noticed a sudden drop in attendance.
+    </li>
+    <li class="bg-yellow-50 border-l-4 border-yellow-500 p-3">
+      You may be feeling overwhelmed recently.
+    </li>
+    <li class="bg-green-50 border-l-4 border-green-500 p-3">
+      Talking to a teacher or counselor can really help.
+    </li>
+  </ul>
+</div>
+
+<!-- EMOTIONAL CHECK-IN -->
+<div class="bg-white card p-6 rounded-xl">
+  <h2 class="text-lg font-bold mb-4">Daily Emotional Check-In</h2>
+  <select class="w-full border p-2 rounded mb-3">
+    <option>I feel okay</option>
+    <option>I feel stressed</option>
+    <option>I feel very low</option>
+    <option>I need help</option>
+  </select>
+  <button class="bg-indigo-600 text-white px-6 py-2 rounded-lg">
+    Submit
+  </button>
+</div>
+
+<!-- EMERGENCY -->
+<div class="bg-red-600 text-white card p-6 rounded-xl text-center">
+  <h2 class="text-xl font-bold mb-2">Need Immediate Help?</h2>
+  <p class="text-sm mb-4">
+    You can ask for support without explaining anything.
+  </p>
+  <button class="bg-white text-red-600 font-bold px-6 py-2 rounded-lg">
+    I Need Help Now
+  </button>
+</div>
+
+</main>
+</div>
+
+<!-- PHOTO UPLOAD SCRIPT -->
+<script>
+const upload = document.getElementById("photoUpload");
+const photo = document.getElementById("profilePhoto");
+
+upload.addEventListener("change", () => {
+  const file = upload.files[0];
+  if(file){
+    photo.src = URL.createObjectURL(file);
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parent Dashboard | Silent Student AI</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Inter',sans-serif}
+.card{transition:.3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 15px 25px rgba(0,0,0,.1)}
+</style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- HEADER -->
+<header class="bg-indigo-600 text-white p-6 shadow">
+  <h1 class="text-2xl font-bold">Parent Care Dashboard</h1>
+  <p class="text-sm opacity-90">AI-Based Silent Student Risk Detection System</p>
+</header>
+
+<main class="p-6 space-y-6 max-w-6xl mx-auto">
+
+<!-- CHILD PROFILE -->
+<div class="bg-white card rounded-xl p-6 flex items-center gap-6">
+  <img src="https://placehold.co/100x100/e2e8f0/475569?text=Child"
+       class="rounded-full ring-4 ring-indigo-100">
+  <div>
+    <h2 class="text-xl font-bold">Rahul Sharma</h2>
+    <p class="text-gray-500">Class 10-A</p>
+    <span class="inline-block mt-2 bg-yellow-100 text-yellow-700 px-4 py-1 rounded-full text-sm font-semibold">
+      Support Recommended
+    </span>
+  </div>
+</div>
+
+<!-- WELL-BEING SUMMARY -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+  <div class="bg-white card p-6 rounded-xl">
+    <h3 class="text-gray-500">School Attendance</h3>
+    <p class="text-2xl font-bold text-orange-600">Irregular</p>
+    <p class="text-sm text-gray-400 mt-1">Recently lower than usual</p>
+  </div>
+
+  <div class="bg-white card p-6 rounded-xl">
+    <h3 class="text-gray-500">Class Engagement</h3>
+    <p class="text-2xl font-bold text-yellow-600">Reduced</p>
+    <p class="text-sm text-gray-400 mt-1">Less participation noticed</p>
+  </div>
+
+  <div class="bg-white card p-6 rounded-xl">
+    <h3 class="text-gray-500">Emotional Well-Being</h3>
+    <p class="text-2xl font-bold text-red-500">Needs Attention</p>
+    <p class="text-sm text-gray-400 mt-1">Support suggested</p>
+  </div>
+
+</div>
+
+<!-- SCHOOL MESSAGE -->
+<div class="bg-white card p-6 rounded-xl">
+  <h2 class="text-lg font-bold mb-3">
+    <i class="fas fa-envelope-open-text text-indigo-600 mr-2"></i>
+    Message from School
+  </h2>
+  <p class="text-gray-700">
+    We’ve noticed Rahul has been quieter than usual in class.
+    This is not a disciplinary concern.
+    A gentle check-in at home may help.
+  </p>
+</div>
+
+<!-- PARENT ACTION -->
+<div class="bg-green-50 border-l-4 border-green-600 p-6 rounded-xl">
+  <h2 class="font-bold mb-2">How You Can Help</h2>
+  <ul class="text-sm text-gray-700 space-y-2">
+    <li>• Spend a few minutes daily talking without pressure</li>
+    <li>• Ask about stress, not marks</li>
+    <li>• Encourage rest and routine</li>
+  </ul>
+</div>
+
+<!-- EMERGENCY -->
+<div class="bg-red-600 text-white p-6 rounded-xl text-center card">
+  <h2 class="text-xl font-bold mb-2">Concerned Right Now?</h2>
+  <p class="text-sm mb-4">
+    You can request immediate school support.
+  </p>
+  <button class="bg-white text-red-600 px-6 py-2 rounded-lg font-semibold">
+    Contact Counselor
+  </button>
+</div>
+
+</main>
+
+<footer class="text-center text-gray-400 text-sm py-6">
+  © 2026 Silent Student AI • Parents • Schools • Care
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI-Based Silent Student Risk Detection System</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hero {
+      background: linear-gradient(rgba(15,23,42,.85), rgba(15,23,42,.85)),
+      url('https://placehold.co/1920x1080/1e293b/e2e8f0?text=Silent+Student+AI') center/cover;
+    }
+    .hover-card {
+      transition: all .3s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,.1);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- NAVBAR -->
+<header class="bg-white/90 backdrop-blur sticky top-0 z-50 shadow">
+  <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-indigo-700">
+      Silent Student <span class="text-red-600">AI</span>
+    </h1>
+
+    <div class="hidden md:flex space-x-6">
+      <a href="#features" class="hover:text-indigo-600">Features</a>
+      <a href="#how" class="hover:text-indigo-600">How It Works</a>
+      <a href="#impact" class="hover:text-indigo-600">Impact</a>
+      <a href="#contact" class="hover:text-indigo-600">Contact</a>
+    </div>
+
+    <div class="hidden md:flex space-x-2">
+      <a href="admin-auth-working.html"
+         class="px-4 py-2 border rounded-lg hover:bg-gray-100">
+        Admin Login
+      </a>
+      <a href="student.html"
+         class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+        Student Access
+      </a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero text-white py-28">
+  <div class="max-w-4xl mx-auto text-center px-6">
+    <h2 class="text-4xl md:text-6xl font-extrabold mb-6">
+      Detect Silence Before It Turns Into Crisis
+    </h2>
+    <p class="text-lg text-gray-300 mb-8">
+      An AI-supported, human-centered system designed to identify
+      emotionally silent and at-risk students early — and ensure
+      timely human intervention.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href="#features"
+         class="px-8 py-3 bg-red-600 rounded-lg font-semibold hover:bg-red-700">
+        Explore Features
+      </a>
+      <a href="admin-auth-working.html"
+         class="px-8 py-3 bg-white text-indigo-700 rounded-lg font-semibold hover:bg-gray-100">
+        Admin Dashboard
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+      Core Features
+    </h2>
+    <p class="text-gray-600 mb-12">
+      Built for prevention, accountability, and student safety
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <div class="hover-card bg-gray-50 p-8 rounded-xl">
+        <i class="fas fa-brain text-4xl text-indigo-600 mb-4"></i>
+        <h3 class="font-semibold text-xl mb-2">AI Risk Detection</h3>
+        <p class="text-gray-600">
+          Analyzes attendance, engagement, behavioral changes and
+          emotional signals to detect silent risk early.
+        </p>
+      </div>
+
+      <div class="hover-card bg-gray-50 p-8 rounded-xl">
+        <i class="fas fa-exclamation-triangle text-4xl text-red-600 mb-4"></i>
+        <h3 class="font-semibold text-xl mb-2">Critical Alerts</h3>
+        <p class="text-gray-600">
+          Automatically flags High & Critical cases and prevents
+          admins from ignoring them without action.
+        </p>
+      </div>
+
+      <div class="hover-card bg-gray-50 p-8 rounded-xl">
+        <i class="fas fa-user-shield text-4xl text-green-600 mb-4"></i>
+        <h3 class="font-semibold text-xl mb-2">Human-in-the-Loop</h3>
+        <p class="text-gray-600">
+          AI never replaces humans. Teachers, counselors and admins
+          confirm and act on every serious alert.
+        </p>
+      </div>
+
+      <div class="hover-card bg-gray-50 p-8 rounded-xl">
+        <i class="fas fa-notes-medical text-4xl text-indigo-600 mb-4"></i>
+        <h3 class="font-semibold text-xl mb-2">Intervention Log</h3>
+        <p class="text-gray-600">
+          Every action is logged, tracked, and followed up — ensuring
+          accountability and continuity of care.
+        </p>
+      </div>
+
+      <div class="hover-card bg-gray-50 p-8 rounded-xl">
+        <i class="fas fa-heart text-4xl text-pink-600 mb-4"></i>
+        <h3 class="font-semibold text-xl mb-2">Student-Friendly Design</h3>
+        <p class="text-gray-600">
+          Students never see labels like “High Risk”.
+          Only support-oriented language and help options.
+        </p>
+      </div>
+
+      <div class="hover-card bg-gray-50 p-8 rounded-xl">
+        <i class="fas fa-phone-alt text-4xl text-red-600 mb-4"></i>
+        <h3 class="font-semibold text-xl mb-2">Emergency Escalation</h3>
+        <p class="text-gray-600">
+          If risk persists, the system escalates responsibly to
+          counselors, guardians, or professionals.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-12">
+      How the System Works
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="font-bold mb-2">1. Observe</h3>
+        <p class="text-gray-600">
+          Tracks attendance, silence, engagement & emotional check-ins.
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="font-bold mb-2">2. Analyze</h3>
+        <p class="text-gray-600">
+          AI detects multi-signal risk patterns.
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="font-bold mb-2">3. Alert</h3>
+        <p class="text-gray-600">
+          Admin receives prioritized action alerts.
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="font-bold mb-2">4. Act</h3>
+        <p class="text-gray-600">
+          Human intervention is logged and followed up.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="py-20 bg-indigo-600 text-white text-center">
+  <div class="max-w-4xl mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+      Because Silence Should Never Be Ignored
+    </h2>
+    <p class="text-indigo-100 text-lg">
+      This system is not about surveillance.  
+      It is about **early care, responsible action, and saving lives**.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="bg-gray-900 text-gray-400">
+  <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-8">
+    <div>
+      <h3 class="text-white font-bold mb-2">Silent Student AI</h3>
+      <p>AI-assisted student safety & prevention system.</p>
+    </div>
+    <div>
+      <h4 class="text-white mb-3">Quick Links</h4>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-white">Ethics</a></li>
+        <li><a href="#" class="hover:text-white">Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white mb-3">Contact</h4>
+      <p>Email: support@silentstudent.ai</p>
+    </div>
+    <div>
+      <h4 class="text-white mb-3">Follow</h4>
+      <div class="flex space-x-4 text-xl">
+        <i class="fab fa-linkedin hover:text-white"></i>
+        <i class="fab fa-twitter hover:text-white"></i>
+        <i class="fab fa-github hover:text-white"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center text-gray-500 border-t border-gray-700 py-4">
+    © 2026 Silent Student AI • Education • Care • Prevention
+  </div>
+</footer>
+
+</body>
+</html>
